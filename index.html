@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Legacy Lane</title>
 <meta name="theme-color" content="#0b1020"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Legacy Lane">
 <script>if(window.self===window.top&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){[["manifest","manifest.webmanifest"],["apple-touch-icon","apple-touch-icon.png"],["icon","icon-192.png"]].forEach(([r,h])=>{const l=document.createElement("link");l.rel=r;l.href=h;document.head.appendChild(l)});if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}</script>
@@ -48,6 +48,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1p
 @media(max-width:700px){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top{background:#0a0f1e!important}}
 
 button.pri .ok{color:#0b5d33!important}button.pri .bad{color:#a01818!important}
+
+*{touch-action:manipulation}@media(max-width:700px){input,select,textarea{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -529,7 +531,7 @@ const A={
     <div class="row" style="gap:6px"><span class="mut" style="font-size:14px">⏩ Skip ahead:</span>${[[7,'1 week'],[30,'1 month'],[52,'1 year']].map(([n,l])=>`<button data-a="skip" data-x="${n}" style="min-height:34px;padding:5px 10px;font-size:13px">${l}</button>`).join('')}</div>
     <button data-a="newGameAsk" style="text-align:left;color:var(--red)">🔄 Start a new game</button></div>
     <p class="mut" style="font-size:12px;margin-bottom:0">Saves automatically on this device. Skipping pauses if something needs you (an election, a death, going broke).</p>`,[['Close']]),
-  loadSave:()=>modal(`<h3>Load a save code</h3><p class="mut" style="margin-top:0">Paste a code you copied earlier. This replaces the current game.</p><textarea id="saveTxt" aria-label="Save code" placeholder="Paste here"></textarea>`,[['Load','pri',()=>{try{const o=JSON.parse($('#saveTxt').value);if(!o.biz||!o.mk)throw 0;S=o;migrate();toast('Save loaded');save();render()}catch(e){toast('That save code is not valid');return true}}],['Cancel']]),
+  loadSave:()=>modal(`<h3>Load a save code</h3><p class="mut" style="margin-top:0">Paste a code you copied earlier. This replaces the current game.</p><textarea id="saveTxt" aria-label="Save code" placeholder="Paste here"></textarea>`,[['Load','pri',()=>{try{const o=readCode($('#saveTxt').value);if(!o||!o.biz||!o.mk)throw 0;S=o;S.started=S.started||1;migrate();closeModal();toast('Save loaded');save();render()}catch(e){toast(String($('#saveTxt').value||'').length<50?'Paste the whole save code first':'That save code is not valid. Make sure you copied all of it.');return true}}],['Cancel']]),
   newGameAsk:()=>modal('<h3>Start over?</h3><p>Your current empire will be erased. Back it up first if you might want it.</p>',[['Start new game','pri',()=>{newGame();ui.tab='dash';save();render();setTimeout(startModal,0)}],['Cancel']]),
 };
 const maxLoan=()=>Math.max(0,Math.max(5000,(netWorth()+S.loan)*(S.credit==null||S.credit>=680?.4:S.credit>=600?.35:.25))-S.loan);
@@ -865,7 +867,7 @@ function viewCity(){const P=S.pol,o=P.office,d=ui.polDist??0;
     return`<div class="card" style="background:var(--p2);${held?'border-color:var(--gold)':''}"><b>${x.n}</b>${P.served[k]?' <span class="mut" style="font-size:12px">served</span>':''}<div class="ok" style="font-size:13px;margin:4px 0">${x.perk}</div><div class="mut" style="font-size:13px">${money(x.sal)}/day salary · 120-day terms</div>
      ${k==='council'?`<select data-a2="polDist" style="margin:6px 0;width:100%" aria-label="District">${CITIES.map((c,i)=>c.intl?'':`<option value="${i}" ${i===d?'selected':''}>${c.n}</option>`).join('')}</select>`:''}
      <div style="font-size:13px;margin:6px 0">${reqs.map(r=>`<div class="${r.ok?'ok':'bad'}">${r.ok?'✓':'🔒'} ${r.t}</div>`).join('')}</div>
-     ${held?'<span class="ok">✓ Your office</span>':`<div class="row"><button data-a="campaign" data-x="${k}" ${ok&&!P.camp&&S.cash>=x.cost?'':'disabled'}>Campaign · ${money(x.cost)}</button><button data-a="campaign" data-x="${k}" data-y="1" ${ok&&!P.camp&&S.cash>=x.cost*2?'':'disabled'} title="+10% odds">Big push · ${money(x.cost*2)}</button></div><div class="mut" style="font-size:12px;margin-top:4px">Odds now ~${ch}% (big push ~${Math.min(95,ch+10)}%)</div>`}</div>`}).join('')}</div></div>`,true)}`}
+     ${held?'<span class="ok">✓ Your office</span>':`<div class="row"><button data-a="campaign" data-x="${k}" ${ok&&!P.camp&&S.cash>=x.cost?'':'disabled'}>Campaign · ${money(x.cost)}</button><button data-a="campaign" data-x="${k}" data-y="1" ${ok&&!P.camp&&S.cash>=x.cost*2?'':'disabled'} title="+10% odds">Big push · ${money(x.cost*2)}</button></div><div class="mut" style="font-size:12px;margin-top:4px">Odds now ~${ch}% (big push ~${Math.min(95,ch+10)}%)</div>${ok&&P.camp?`<div style="font-size:12px;margin-top:4px;color:var(--gold)">⏳ You're already running for ${OFFICES[P.camp.id].n}. Finish that race first.</div>`:ok&&S.cash<x.cost?`<div style="font-size:12px;margin-top:4px;color:var(--gold)">Need ${money(x.cost)} in cash (you have ${money(S.cash)}).</div>`:''}`}</div>`}).join('')}</div></div>`,true)}`}
 function gigView(){const P=S.pol;
   return`<div class="card" style="margin-top:14px"><h3>Side gigs <span class="mut" style="font-weight:400;font-size:14px">· one per day, even while in school</span></h3><div class="row">${GIGS.filter(g=>!g.stu||fullTime()).map(g=>{const ok=!g.need||g.need();return`<button data-a="gig" data-x="${g.id}" ${P.gig||!ok?'disabled':''}>${g.n} · +${money(g.p)}${ok?'':` <span class="mut">(${g.why})</span>`}</button>`}).join('')}</div>${P.gig?'<p class="ok" style="margin:6px 0 0">Done for today.</p>':''}</div>`}
 
@@ -1193,9 +1195,13 @@ function notifOk(t){const n=S&&S.notif;if(!n)return true;const c=toastCat(t);if(
 function weekTick(){const w=S.wk||(S.wk={cash:S.cash,nw:netWorth(),props:S.props.length,biz:S.biz.length});if(S.day%7!==0)return;const nw=netWorth(),dp=S.props.length-w.props,db=S.biz.length-w.biz,ch=w.nw?nw/w.nw-1:0;
   toast(`📊 Week ${Math.round(S.day/7)}: net worth ${ch>=0?'+':''}${(ch*100).toFixed(1)}% (${money(nw)})${db?` · ${db>0?'+':''}${db} business${Math.abs(db)===1?'':'es'}`:''}${dp?` · ${dp>0?'+':''}${dp} propert${Math.abs(dp)===1?'y':'ies'}`:''}`);
   S.wk={cash:S.cash,nw,props:S.props.length,biz:S.biz.length}}
-function skipDays(n){ui.batch=true;let i=0;for(;i<n;i++){if($('#modal').classList.contains('on')||S.over||(S.life.moment&&bigMoment(S.life.moment)))break;nextDay(true)}ui.batch=false;save();render();if(S.life.moment&&!$('#modal').classList.contains('on'))showMoment();if(i<n&&!S.over)toast(`⏸ Paused after ${i} days — something needs your attention`);else toast(`⏩ Skipped ${i} days`)}
+function skipDays(n){ui.batch=true;let i=0;try{for(;i<n;i++){if($('#modal').classList.contains('on')||S.over||(S.life.moment&&bigMoment(S.life.moment)))break;nextDay(true)}}finally{ui.batch=false}save();render();if(S.life.moment&&!$('#modal').classList.contains('on'))showMoment();if(i<n&&!S.over)toast(`⏸ Paused after ${i} days — something needs your attention`);else toast(`⏩ Skipped ${i} days`)}
 function backupModal(){S.lastBak=S.day;setSpeed(0);modal(`<h3>💾 Back up your save</h3><p>It's been a while. Your game lives only in this app's storage, which your phone can clear. Copy your save code and paste it somewhere safe, like a note or an email to yourself.</p>`,(window.self===window.top?[['Download save file','pri',()=>{A.dlSave()}],['Copy save code','',()=>{copySave()}]]:[['Copy save code','pri',()=>{copySave()}]]).concat([['Remind me later'],["Don't remind me",'',()=>{(S.opt||(S.opt={})).noBak=1;save();toast('Backup reminders off. You can still back up anytime from Menu → Saves.')}]]))}
-function copySave(){const t=JSON.stringify(S,slim);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Save code copied — paste it somewhere safe'),()=>{A.menu();toast('Select the text in the box and copy it')});S.lastBak=S.day}
+function saveCode(){return'LL1:'+LZ.b64(JSON.stringify(S,slim))}
+function readCode(raw){let t=String(raw||'').trim();if(/^LL1:/i.test(t)){const b=t.slice(4).replace(/[^A-Za-z0-9+/=]/g,'');return JSON.parse(LZ.unb64(b))}
+  t=t.replace(/[\u201C\u201D\u201E\u2033]/g,'"').replace(/[\u2018\u2019]/g,"'");const a=t.indexOf('{'),z=t.lastIndexOf('}');if(a<0||z<a)throw 0;return JSON.parse(t.slice(a,z+1))}
+function copySave(){const t=saveCode();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Save code copied — paste it somewhere safe'),()=>showCode(t));S.lastBak=S.day}
+function showCode(t){modal(`<h3>📋 Your save code</h3><p class="mut" style="margin-top:0">Tap in the box, Select All, then Copy. Paste it into a note to keep it safe.</p><textarea id="codeOut" readonly style="width:100%;height:140px;font-size:16px">${t}</textarea>`,[['Select all','pri',()=>{const x=$('#codeOut');x.focus();x.select();x.setSelectionRange(0,t.length);try{document.execCommand('copy');toast('Copied')}catch(e){}return true}],['Done']])}
 function breakdown(){const inv=ASSETS.reduce((a,x)=>a+S.mk[x.s].q*S.mk[x.s].p,0)+(S.sav?S.sav.bal+S.sav.cds.reduce((x,c)=>x+c.v,0):0);
   const parts=[['Cash',Math.max(0,S.cash),'#8d98b8'],['Businesses',S.biz.reduce((a,b)=>a+bizValue(b),0),'#ffc85a'],['Real estate equity',S.props.reduce((a,p)=>a+p.v-loanBal(p),0),'#41d18a'],
    ['Investments',inv,'#5aa2ff'],['Acquired companies',(S.subs||[]).reduce((a,x)=>a+x.v,0),'#a371f7'],['Teams & stakes',spVal()+stakesVal(),'#2bd9c4'],['Funds',(S.reInv?S.reInv.fund:0)+(S.bacq?S.bacq.fund:0),'#ff9f5a'],['Other',S.items.reduce((a,i)=>a+i.v,0)+S.su.held.reduce((a,h)=>a+h.amt,0),'#d4569b']].filter(p=>p[1]>0);
@@ -1584,7 +1590,7 @@ function savesModal(){const auto={name:fullName(),day:S.day,nw:netWorth()};
    <div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>Current game</b> <span class="mut" style="font-size:13px">${esc(auto.name)} · day ${auto.day} · ${money(auto.nw)}</span></div>
    ${[1,2,3].map(i=>{const m=slotInfo(i);return`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>Slot ${i}</b><div class="mut" style="font-size:12px">${m?`${esc(m.name)} · day ${m.day} · ${money(m.nw)} · saved ${esc(m.when)}`:'Empty'}</div></div><div class="row" style="gap:6px"><button data-a="slotSave" data-x="${i}" style="min-height:34px;padding:5px 10px;font-size:13px">Save here</button>${m?`<button data-a="slotLoad" data-x="${i}" style="min-height:34px;padding:5px 10px;font-size:13px">Load</button>`:''}</div></div>`}).join('')}
    <div class="row" style="margin-top:12px">${window.self===window.top?'<button data-a="dlSave">⬇️ Download save file</button>':''}<label style="display:inline-flex"><input type="file" accept=".json,application/json" id="upSave" style="display:none"><span class="btnlike" style="border:1px solid var(--line);border-radius:9px;padding:8px 13px;font-weight:600;cursor:pointer;background:var(--p2)">⬆️ Load save file</span></label><button data-a="backup">📋 Copy save code</button></div>`,[['Close']]);
-  const up=$('#upSave');if(up)up.onchange=()=>{const f=up.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(LZ.unpack(r.result.trim()));if(!o.biz||!o.mk)throw 0;S=o;migrate();save();closeModal();render();toast('Save file loaded')}catch(e){toast('That file is not a Legacy Lane save')}};r.readAsText(f)}}
+  const up=$('#upSave');if(up)up.onchange=()=>{const f=up.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const raw=r.result.trim();let o;try{o=JSON.parse(LZ.unpack(raw))}catch(e){o=readCode(raw)}if(!o.biz||!o.mk)throw 0;S=o;migrate();save();closeModal();render();toast('Save file loaded')}catch(e){toast('That file is not a Legacy Lane save')}};r.readAsText(f)}}
 Object.assign(A,{
   saves:()=>savesModal(),
   slotSave:i=>{try{const meta={name:fullName(),day:S.day,nw:netWorth(),when:new Date().toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};localStorage.setItem(SLOTK(i),LZ.pack(JSON.stringify({meta,data:S},slim)));localStorage.setItem(SLOTK(i)+'m',JSON.stringify(meta));toast(`💾 Saved to slot ${i}`)}catch(e){toast('Could not save — this device is out of storage. Use Download save file instead.')}savesModal()},
@@ -1605,7 +1611,8 @@ const LZ=(()=>{const f=String.fromCharCode;
   for(i=0;i<3;i++)dict[i]=i;bits=rd(2);switch(bits){case 0:c=f(rd(8));break;case 1:c=f(rd(16));break;case 2:return''}dict[3]=c;w=c;res.push(c);
   while(true){if(data.index>len)return'';bits=rd(nb);switch(c=bits){case 0:dict[dsz++]=f(rd(8));c=dsz-1;enl--;break;case 1:dict[dsz++]=f(rd(16));c=dsz-1;enl--;break;case 2:return res.join('')}
    if(enl==0){enl=Math.pow(2,nb);nb++}if(dict[c])entry=dict[c];else if(c===dsz)entry=w+w.charAt(0);else return null;res.push(entry);dict[dsz++]=w+entry.charAt(0);enl--;w=entry;if(enl==0){enl=Math.pow(2,nb);nb++}}}
- return{pack:s=>'\u0001'+comp(s,15,a=>f(a+32))+' ',unpack:s=>{if(!s||s.charCodeAt(0)!==1)return s;s=s.slice(1);return decomp(s.length,16384,i=>s.charCodeAt(i)-32)}}})();
+ const K64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
+ return{b64:s=>comp(s,6,a=>K64.charAt(a)),unb64:s=>{const m={};for(let i=0;i<K64.length;i++)m[K64[i]]=i;return decomp(s.length,32,i=>m[s.charAt(i)])},pack:s=>'\u0001'+comp(s,15,a=>f(a+32))+' ',unpack:s=>{if(!s||s.charCodeAt(0)!==1)return s;s=s.slice(1);return decomp(s.length,16384,i=>s.charCodeAt(i)-32)}}})();
 const KEY='mogulStreetSave_v1';
 const LOGK=['d','r','su','st','w','mg','re','m','o','n','s','x'];
 const slim=(k,v)=>{if(k==='log'&&Array.isArray(v)&&v.length&&v[0]&&!Array.isArray(v[0])&&typeof v[0]==='object'&&'r' in v[0])return v.map(e=>LOGK.map(q=>e[q]||0));return typeof v==='number'&&!Number.isInteger(v)?(Math.abs(v)>=1000?Math.round(v):+v.toPrecision(6)):v};
@@ -1624,7 +1631,7 @@ function modal(html,btns){mBtns=btns;$('#modalBox').innerHTML=html+`<div class="
 function closeModal(){$('#modal').classList.remove('on');if(ui.resume&&S&&!S.over){const r=ui.resume;setTimeout(()=>{if(!$('#modal').classList.contains('on')&&!ui.speed&&ui.resume===r){ui.resume=0;setSpeed(r);render()}},60)}}
 function gameOver(){modal(`<h2>Bankrupt</h2><p>You stayed overdrawn for 21 days and the bank seized your empire on day ${S.day}. Peak net worth: <b class="num">${money(Math.max(...S.hist))}</b>.</p>`,[['Start again','pri',()=>{newGame();ui.tab='dash';save();render();setTimeout(startModal,0)}]])}
 const SPEEDS=[0,2600,1200,450,200,100],DPT=[0,1,1,1,1,1];let timer=null;
-function setSpeed(s){if(!s&&ui.speed&&!ui.userAct)ui.resume=ui.speed;ui.speed=s;clearInterval(timer);if(s)timer=setInterval(()=>{for(let k=0;k<DPT[s];k++){if($('#modal').classList.contains('on')||S.over)break;if(k<DPT[s]-1){ui.batch=true;nextDay(true);ui.batch=false}else nextDay(true)}},SPEEDS[s]);renderTop()}
+function setSpeed(s){if(!s&&ui.speed&&!ui.userAct)ui.resume=ui.speed;ui.speed=s;clearInterval(timer);if(s)timer=setInterval(()=>{for(let k=0;k<DPT[s];k++){if($('#modal').classList.contains('on')||S.over)break;if(k<DPT[s]-1){ui.batch=true;try{nextDay(true)}finally{ui.batch=false}}else nextDay(true)}},SPEEDS[s]);renderTop()}
 const meter=(v,col)=>`<div class="meter"><i style="width:${clamp(v,0,100)}%;background:${col||(v>66?'var(--grn)':v>33?'var(--gold)':'var(--red)')}"></i></div>`;
 const badge=(t,size=38)=>`<span style="flex:none;display:inline-grid;place-items:center;width:${size}px;height:${size}px;border-radius:10px;background:${t.col};color:#10131c;font-weight:800;font-size:${size*.36}px">${t.ab}</span>`;
 function spark(v,w=96,h=28){if(v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1;
@@ -2156,7 +2163,7 @@ MOMENTS.push(
  {ok:()=>S.life.kids.find(k=>k.spouse&&!k.mWed),go:k=>{k.mWed=1;return{t:`💒 ${k.first} is getting married`,p:`${k.first} and ${k.spouse.first} are planning the wedding. How much do you help?`,o:[[`Pay for the dream wedding · ${money(100000*inf())}`,100000,6,'','',{kidAdult:20}],[`Chip in · ${money(20000*inf())}`,20000,4,'','',{kidAdult:10}],['Just show up and give a toast',0,2,'','',{kidAdult:2}]]}}},
  {ok:()=>S.life.kids.find(k=>(k.kids||[]).length>(k.gkSeen||0)),go:k=>{const g=k.kids[k.kids.length-1];k.gkSeen=k.kids.length;return{t:`👶 Meet ${g.first}, your grandchild`,p:`${k.first} just had a baby. The family is gathering at the hospital.`,o:[[`Open a college fund · ${money(50000*inf())}`,50000,8,'','',{kidAdult:12}],[`Visit with gifts · ${money(1000*inf())}`,1000,6,'','',{kidAdult:8}],['Send a card — you\'re slammed at work',0,0,'','',{kidAdult:-6}]]}}},
  {ok:()=>S.life.kids.find(k=>kAge(k)>=22&&S.day-(k.mAsk??-999)>150&&R()<.3),go:k=>{k.mAsk=S.day;return{t:`🏠 ${k.first} needs a hand`,p:`${k.first} is trying to buy a first home and is short on the down payment.`,o:[[`Cover it · ${money(60000*inf())}`,60000,4,'','',{kidAdult:15}],[`Lend it, to be paid back`,0,1,'','',{kidAdult:4}],['Tell them to save up',0,0,'','',{kidAdult:-8}]]}}},
- {ok:()=>S.day>30&&netWorth()>15000&&S.day-(S.life.mPitch??-99)>30&&R()<.5,go:()=>{S.life.mPitch=S.day;const m=pitch();m.nf=1;return m}});
+ {ok:()=>S.day>30&&netWorth()>15000&&friends().length>0&&S.day-(S.life.mPitch??-99)>30&&R()<.5,go:()=>{S.life.mPitch=S.day;const m=pitch();m.nf=1;return m}});
 function dramaFx2(o,k){const F=S.life,e=o[5]||{};
   if(e.cheat){F.cheat=Math.max(0,(F.cheat||0)+e.cheat);if(F.cheat>0&&e.cheat>0)F.cheatDay=F.cheatDay||S.day}
   if(e.conn)S.pol.conn=clamp(S.pol.conn+e.conn,0,100);
@@ -2592,6 +2599,11 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');
   if(e.target.id==='modal'){if(!ui.lock)closeModal();return}
   const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]&&!a.disabled)A[a.dataset.a](a.dataset.x,a.dataset.y)});
 
+
+/* save whenever the app is hidden or closed, and every 20 seconds as a safety net */
+(()=>{const sv=()=>{try{if(S&&S.started&&!ui.batch)save()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sv()});addEventListener('pagehide',sv);setInterval(sv,20000)})();
+/* no zooming on double tap or pinch (iOS ignores user-scalable) */
+(()=>{let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<300&&!e.target.closest('input,textarea,select')){e.preventDefault();const b=e.target.closest('button,[data-a],label');if(b&&!b.disabled)b.click()}last=n},{passive:false});['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}))})();
 /* smooth scrolling: hold off automatic redraws while the player is touching or scrolling */
 (()=>{const mark=()=>{ui.scrollT=Date.now()};addEventListener('scroll',mark,{passive:true});addEventListener('wheel',mark,{passive:true});
   addEventListener('touchstart',()=>{ui.touch=1;mark()},{passive:true});addEventListener('touchmove',mark,{passive:true});
@@ -2621,7 +2633,7 @@ guardBig('buyBldg',u=>bldgPrice(findB(u)),u=>`Buy the building for ${findB(u).na
 guardBig('buyAllBldg',()=>S.biz.filter(b=>!b.own).reduce((a,b)=>a+bldgPrice(b),0),()=>'Buy every building your businesses rent');
 guardBig('enroll',id=>CO[id].c,id=>`Pay for the ${CO[id].n}`);
 if(location.protocol==='file:')window.mogul={get state(){return S},M:()=>MOMENTS,A,ui,get T(){return TYPES},reqMet,cityOpen,CO,COURSES,preOk,hasC,netWorth,EXP,TY};
-if(!load())newGame();
+if(!load()){try{const t=localStorage.getItem(KEY);if(t&&!localStorage.getItem(KEY+'_bad'))localStorage.setItem(KEY+'_bad',t)}catch(e){}newGame()}
 render();
 if(!S.started&&S.day===1&&!S.rep)startModal();
 }
