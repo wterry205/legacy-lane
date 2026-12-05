@@ -1833,6 +1833,36 @@ function attention(){const a=[],F=S.life,go=(t,ic,txt,k)=>a.push(`<div class="ro
   if(S.pol.camp&&S.pol.camp.end-S.day<=3&&S.pol.camp.end>=S.day)go('city','🗳️',`Election in ${S.pol.camp.end-S.day} day${S.pol.camp.end-S.day===1?'':'s'}`);
   if(F.preg&&F.preg.due-S.day<=5)go('family','👶',`Baby due in ${F.preg.due-S.day} days!`);
   return a}
+/* ---------- recommended next move ---------- */
+function recMoves(){const out=[],F=S.life,nw=netWorth(),add=(id,p,ic,t,why,tab,k,btn)=>{if((S.recSkip||{})[id]>S.day)return;out.push({id,p,ic,t,why,tab,k,btn})},tryR=f=>{try{f()}catch(e){}};
+  tryR(()=>{if(S.neg>0)add('neg',100,'🚨','Get out of the red','You are overdrawn. Sell something, borrow or cut costs before the bank shuts you down.','bank')});
+  tryR(()=>{const od=S.taxes.filter(t=>S.day>t.due);if(od.length)add('tax',95,'🧾','Pay your overdue taxes',`${money(od.reduce((x,t)=>x+t.amt,0))} is overdue and penalties grow every day.`,'bank')});
+  tryR(()=>{if(F.health<40)add('hp',92,'❤️‍🩹','Look after your health',`Your health is ${Math.round(F.health)}. See a doctor or rest before it costs you work days.`,'family')});
+  tryR(()=>{if(F.spouse&&F.spouse.sep)add('sep',90,'💔',`Win ${esc(F.spouse.first)} back`,`They moved out. You have ${F.spouse.sep.until-S.day} days before it turns into a divorce.`,'family');else if(F.spouse&&hapOf(F.spouse)<50)add('sp',70,'💐',`Make ${esc(F.spouse.first)} happier`,`Their happiness is ${Math.round(hapOf(F.spouse))}. A date night or gift now is cheaper than a divorce later.`,'family')});
+  tryR(()=>{if(!S.biz.length){const ok=TYPES.filter(t=>reqMet(t.id)).sort((a,b)=>a.cost-b.cost),t=ok[0],c=t?t.cost*CITIES[0].c:600;
+    if(t&&S.cash>=c)add('open1',85,'🏪',`Open your first business: ${t.n}`,`You have ${money(S.cash)}. A business earns every day, even while you work.`,'open');
+    else if(!t)add('lic',60,'📜','Get a starter license','Every business needs a permit or some experience first. Check the Career tab.','career');
+    else add('work',60,'🧹','Work shifts and save up',`Your first business costs about ${money(c)}. Every shift gets you closer.`,'career')}});
+  tryR(()=>{const ups=S.biz.filter(b=>b.level<5).map(b=>({b,c:T(b).cost*C(b).c*.25*b.level*disc()})).sort((x,y)=>x.c-y.c),u=ups[0];
+    if(u&&S.cash>=u.c*1.3)add('up',55,'⬆️',`Upgrade ${esc(u.b.name)} to level ${u.b.level+1}`,`Costs ${money(u.c)}. More capacity means more sales every day.`,'biz')});
+  tryR(()=>{if(S.biz.length&&S.biz.every(b=>b.level>=5&&b.mgr)){const ok=TYPES.filter(t=>reqMet(t.id)).sort((a,b)=>b.cost-a.cost),t=ok.find(t=>t.cost*CITIES[1].c<=S.cash*.6);
+    if(t)add('more',50,'🏙️',`Open another business: ${t.n}`,'Everything you own is maxed and managed. A new business is the next step up.','open')}});
+  tryR(()=>{if(S.loan>0&&S.cash>S.loan*1.2+2e4)add('loan',62,'🏦',`Pay off your ${money(S.loan)} loan`,'You have the cash. Interest is eating your profits every day.','bank')});
+  tryR(()=>{const idle=S.cash-Math.max(2e4,nw*.1);if(!S.loan&&S.biz.length&&idle>Math.max(5e4,nw*.2)){
+    if(!S.props.length)add('re1',48,'🏠','Buy your first rental property',`You have ${money(S.cash)} sitting idle. Rentals pay you every month.`,'re');
+    else add('idle',45,'💸','Put your idle cash to work',`${money(idle)} is sitting in cash earning nothing. Invest it, buy property or expand.`,'inv')}});
+  tryR(()=>{if(!insOn('health')&&(F.spouse||F.kids.length||nw>5e4))add('ins',40,'🩺','Get health insurance','One hospital bill can wipe out months of profit. Insurance covers 80%.','bank')});
+  tryR(()=>{const e=S.edu;if(e&&!e.cur&&S.day>20&&Object.keys(e.done||{}).length<6&&S.cash>2000)add('edu',35,'🎓','Learn a new skill','Courses unlock better jobs, new business types and bigger opportunities.','career')});
+  tryR(()=>{if(!F.spouse&&pAge()>=22&&S.day>30){const ps=partnerList();if(!ps.length)add('date',30,'💘','Meet someone','A partner and family add happiness, and kids can take over your empire one day.','family');
+    else if(F.date&&S.cash>2e4)add('prop',32,'💍',`Think about proposing to ${esc(F.date.first)}`,'Marriage unlocks a family, kids and an heir.','family')}});
+  tryR(()=>{const big=F.kids.filter(k=>kAge(k)>=12);if(big.length&&!F.heir)add('heir',38,'👑','Choose your heir','Pick which child takes over, then start training them so they are ready.','family')});
+  tryR(()=>{const h=nextHire();if(h)add('hire',58,h.ic||'🧑‍💼',`Hire next: ${h.n}`,h.why||'This hire saves you time and money right now.','auto',null,h.btn)});
+  tryR(()=>{if(!S.pol.office&&!S.pol.camp&&nw>=2e5&&S.day>60)add('pol',28,'🗳️','Run for office','Political power cuts red tape and opens doors for your businesses.','city')});
+  return out.sort((a,b)=>b.p-a.p)}
+function recCard(){const m=recMoves();if(!m.length)return'';const [a,...r]=m,more=r.slice(0,2),go=x=>x.btn&&x.tab==='auto'?x.btn:`<button class="pri" data-a="goTo" data-x="${x.tab}" ${x.k?`data-y="${x.k}"`:''}>Go</button>`;
+  return`<div class="card" style="margin-top:14px;border-color:var(--gold)"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div style="min-width:0;flex:1 1 230px"><div class="mut" style="font-size:12px;letter-spacing:.04em">👉 DO THIS NEXT</div><b style="font-size:18px">${a.ic} ${a.t}</b><div style="font-size:14px">${a.why}</div></div><div class="row" style="flex:none;gap:6px">${go(a)}<button data-a="recSkip" data-x="${a.id}" title="Hide this for a week" style="min-height:30px;padding:3px 9px;font-size:12px">Later</button></div></div>
+   ${more.length?`<div style="margin-top:8px">${more.map(x=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);flex-wrap:nowrap;gap:10px"><span style="font-size:14px;min-width:0">${x.ic} ${x.t}</span><span class="row" style="flex:none;gap:6px"><button data-a="goTo" data-x="${x.tab}" style="min-height:28px;padding:2px 10px;font-size:13px">Go</button><button data-a="recSkip" data-x="${x.id}" title="Hide for a week" style="min-height:28px;padding:2px 8px;font-size:12px">✕</button></span></div>`).join('')}</div>`:''}</div>`}
+A.recSkip=x=>{(S.recSkip||(S.recSkip={}))[x]=S.day+7;render()};
 function tile(t,lab,val,sub,cls=''){return`<button ${t==='nwM'?'data-a="nwM"':`data-a="goTo" data-x="${t}"`} class="card" style="text-align:left;display:block;padding:12px 14px;min-height:0;font-weight:400"><div class="mut" style="font-size:12px;text-transform:uppercase;letter-spacing:.04em">${lab}</div><div class="num ${cls}" style="font-size:22px;font-weight:800;margin:2px 0">${val}</div><div style="font-size:13px">${sub}</div></button>`}
 V.dash=()=>{const nw=netWorth(),rk=ranks(),me=rk.findIndex(r=>r.me)+1,rep=S.rep,h=S.hist,F=S.life,w7=h.length>7?h[h.length-8]:h[0]||nw,chgW=nw-w7;
   const d7=(S.daily||[]).slice(-7),avgCF=d7.length?d7.reduce((a,e)=>a+Object.entries(e.l).filter(([k])=>bucketOf(k)!==XFER).reduce((x,[k,v])=>x+v,0),0)/d7.length:0;
@@ -1849,7 +1879,7 @@ V.dash=()=>{const nw=netWorth(),rk=ranks(),me=rk.findIndex(r=>r.me)+1,rep=S.rep,
    ${tile('family','Family mood',`${face(famAvg)} ${Math.round(famAvg)}`,F.spouse?`${esc(F.spouse.first)} ${face(hapOf(F.spouse))} ${Math.round(hapOf(F.spouse))}`:'<span class="mut">Single</span>')}
    ${tile('family','Health',`${Math.round(F.health)}`,F.health<40?'<span class="bad">Needs attention</span>':F.health<65?'<span class="mut">Could be better</span>':'<span class="ok">Feeling good</span>',F.health<40?'bad':'')}
   </div>
-  ${econCard()}
+  ${recCard()}${econCard()}
   <div class="two" style="margin-top:14px">
    <div class="card" style="${att.length?'border-color:#ffc85a66':''}"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${att.length?`⚠️ Needs your attention (${att.length})`:'✅ All clear'}</h3><div class="row" style="gap:6px">${[[7,'⏩ Week'],[30,'Month'],[52,'Year']].map(([n,l])=>`<button data-a="skip" data-x="${n}" style="min-height:30px;padding:3px 9px;font-size:12px">${l}</button>`).join('')}</div></div>
     ${att.length?att.join(''):'<p class="mut" style="margin:8px 0 0">Nothing urgent. Your empire is humming along.</p>'}${goalsCard()}</div>
