@@ -46,6 +46,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1p
 .phoneOnly{display:none!important}@media(max-width:700px){.phoneOnly{display:block!important}.deskOnly{display:none!important}}
 
 @media(max-width:700px){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top{background:#0a0f1e!important}}
+
+button.pri .ok{color:#0b5d33!important}button.pri .bad{color:#a01818!important}
 </style>
 </head>
 <body>
@@ -608,9 +610,9 @@ function buyModal(id){const l=S.listings.find(x=>x.id===+id);if(!l)return closeM
   modal(`<h3>${t.n} · ${esc(l.addr)}</h3><p class="mut" style="margin-top:0">${CITIES[l.city].n} · ${t.d} · ${l.cond} · asking <b class="num" style="color:var(--ink)">${money(l.price)}</b> · rent ${money(l.price*l.y/12)}/mo</p>
    <div class="row" style="margin-bottom:10px"><div class="seg">${[30,15].map(n=>`<button class="${term===n?'on':''}" data-a="term" data-x="${n}" data-y="${l.id}">${n}-yr fixed ${(mRate(n)*100).toFixed(2)}%</button>`).join('')}</div>
    <button data-a="reMgrBuy" data-x="${l.id}">${mgr?'✓ ':''}Property manager (8% of rent)</button></div>
-   <div class="scroll"><table style="font-size:14px"><tr><th>Down</th><th class="r">Cash needed</th><th class="r">Payment/mo</th><th class="r">Cash flow/mo</th><th class="r">Cash-on-cash</th><th></th></tr>
-   ${(t.com?COMDOWNS:DOWNS).map(d=>{const e=reEst(l.price,l.y,t,d,term,mgr,l.rf);return`<tr><td>${d>=1?'All cash':Math.round(d*100)+'%'}${d<.2?'<div class="mut" style="font-size:12px">+PMI</div>':''}</td><td class="r num">${money(e.cash)}</td><td class="r num">${e.pi?money(e.pi+e.pmi):'—'}</td><td class="r">${sgn(e.cf)}</td><td class="r">${pct(e.coc)}</td>
-    <td class="r"><button class="${S.cash>=e.cash?'pri':''}" data-a="buyRE" data-x="${l.id}" data-y="${d}" ${S.cash>=e.cash?'':'disabled'}>Buy</button></td></tr>`}).join('')}</table></div>
+   <div class="mut" style="font-size:13px;margin-bottom:6px">Tap a down payment to buy:</div><div style="display:grid;gap:8px">${(t.com?COMDOWNS:DOWNS).map(d=>{const e=reEst(l.price,l.y,t,d,term,mgr,l.rf),ok=S.cash>=e.cash;return`<button class="${ok?'pri':''}" data-a="buyRE" data-x="${l.id}" data-y="${d}" ${ok?'':'disabled'} style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;padding:10px 12px;min-height:0">
+    <span style="font-size:16px;font-weight:800">${d>=1?'All cash':Math.round(d*100)+'% down'}${d<.2?' <span style="font-size:12px;font-weight:500">+PMI</span>':''}</span><span class="num" style="font-weight:800;text-align:right">${sgn(e.cf)}/mo</span>
+    <span style="font-size:13px;font-weight:500">Need ${money(e.cash)}${e.pi?` · payment ${money(e.pi+e.pmi)}/mo`:''}${ok?'':` · short ${money(e.cash-S.cash)}`}</span><span style="font-size:13px;font-weight:500;text-align:right">${pct(e.coc)} return</span></button>`}).join('')}</div>
    <p class="mut" style="font-size:13px">Estimates assume ${RE_VAC*100}% vacancy, ${RE_TAX*100}% property tax and ${RE_INS*100}% insurance a year, average repairs, and closing costs of 2% (1% for cash). PMI (0.6%/yr) applies under 20% down until you reach 22% equity. You have ${money(S.cash)}.</p>`,[['Close']])}
 function propModal(u){const p=findP(u);if(!p)return closeModal();const t=RET[p.t],l=p.loan,bal=loanBal(p),eq=p.v-bal,e=ownedEst(p),act=(p.log||[]).slice(-30).reduce((a,x)=>a+x,0);
   const refi=[.8,.7,.6].map(L=>{const nl=p.v*L,clo=nl*.02,cash=nl-bal-clo,pay=pmt(nl,S.rate,30);return{L,nl,clo,cash,pay}}).filter(o=>o.cash>0);
