@@ -44,6 +44,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 .phoneOnly{display:none!important}@media(max-width:700px){.phoneOnly{display:block!important}.deskOnly{display:none!important}}
+
+@media(max-width:700px){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.top{background:#0a0f1e!important}}
 </style>
 </head>
 <body>
@@ -1654,7 +1656,7 @@ function renderTop(){
   {const sh=['Pause','1×','2×','4×','8×','16×'].map((l,i)=>`<button class="${ui.speed===i?'on':''}" data-a="speed" data-x="${i}">${l}</button>`).join('');if(sh!==ui.spH){$('#speed').innerHTML=sh;ui.spH=sh}}
   {const nh=`<select class="navsel" data-a2="tabSel" aria-label="Go to screen">${ui.tab==='bldg'?'<option value="bldg" selected>Business buildings</option>':''}${TABS.map(([k,l])=>`<option value="${k}" ${ui.tab===k?'selected':''}>${l}</option>`).join('')}</select>`+TABS.map(([k,l],i)=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-x="${k}">${l}<kbd>${i<10?(i+1)%10:''}</kbd></button>`).join('');const nav=$('#nav'),fa=document.activeElement;if(nh!==ui.navH&&!(fa&&fa.classList&&fa.classList.contains('navsel'))){nav.innerHTML=nh;ui.navH=nh}}
 }
-function render(auto){renderTop();try{renderTut()}catch(e){}const a=document.activeElement;if(auto&&a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('#view').contains(a))return;const now=Date.now();if(auto&&ui.speed>=3&&now-(ui.lastView||0)<700)return;ui.lastView=now;
+function render(auto){renderTop();try{renderTut()}catch(e){}const a=document.activeElement;if(auto&&a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('#view').contains(a))return;const now=Date.now();if(auto&&now-(ui.scrollT||0)<(ui.touch?5000:1200)){ui.pendR=1;return}if(auto&&now-(ui.lastView||0)<(window.innerWidth<700?1500:ui.speed>=3?700:0))return;ui.lastView=now;ui.pendR=0;
   const y=window.scrollY;$('#view').innerHTML=V[ui.tab]();if(auto)window.scrollTo(0,y)}
 
 const V={};V.auto=viewAuto;V.bldg=viewBldg;V.map=viewMap;V.re=viewRE;V.city=viewCity;V.family=viewFamily;
@@ -2587,6 +2589,12 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');
   if(m){const b=mBtns[+m.dataset.m];const keep=b[2]&&b[2]();if(!keep)closeModal();return}
   if(e.target.id==='modal'){if(!ui.lock)closeModal();return}
   const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]&&!a.disabled)A[a.dataset.a](a.dataset.x,a.dataset.y)});
+
+/* smooth scrolling: hold off automatic redraws while the player is touching or scrolling */
+(()=>{const mark=()=>{ui.scrollT=Date.now()};addEventListener('scroll',mark,{passive:true});addEventListener('wheel',mark,{passive:true});
+  addEventListener('touchstart',()=>{ui.touch=1;mark()},{passive:true});addEventListener('touchmove',mark,{passive:true});
+  const up=()=>{ui.touch=0;mark()};addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
+  setInterval(()=>{if(ui.pendR&&Date.now()-(ui.scrollT||0)>=(ui.touch?5000:1200)&&S&&!$('#modal').classList.contains('on'))render(true)},400)})();
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.a2;if(k==='kidCareer'){A.kidCareer(e.target.dataset.k,e.target.value);return}if(k==='careP'){const p=parents()[+e.target.dataset.k];if(p){p.care=e.target.value||null;if(p.care==='home'&&S.life.spouse)bump(S.life.spouse,-6)}render();return}if(k==='kidRun'){const kid=S.life.kids[+e.target.dataset.k],v=e.target.value;S.biz.forEach(b=>{if(b.fam==='kid:'+kid.first){b.fam=null;if(!b.famMgr)b.mgr=false}});kid.runs=v?+v:null;if(v){const b=findB(v);b.famMgr=b.mgr;b.fam='kid:'+kid.first;b.mgr=true;b.manualP=false;if(T(b).stock)b.auto=true;toast(`${kid.first} now runs ${b.name}`)}render();return}if(k&&A[k])A[k](e.target.value)});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.in;if(k)ui.amt[k]=e.target.value;if(k==='bizq'||k==='bldq'){render();const el=document.querySelector(`[data-in=${k}]`);if(el){el.focus();const n=el.value.length;el.setSelectionRange(n,n)}}});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
