@@ -440,7 +440,7 @@ function nextDay(auto){
   if(S.life.moment&&!S.over&&!$('#modal').classList.contains('on'))showMoment();
   eduNag();
   if(!S.over&&!$('#modal').classList.contains('on')&&!(S.opt&&S.opt.noBak)&&S.day-(S.lastBak||0)>=365&&S.day>30)backupModal();
-  if(!ui.batch){save();render(auto)}
+  if(!ui.batch){ui.dirty=1;if(Date.now()-(ui.lastSave||0)>15000&&Date.now()-(ui.scrollT||0)>1500)save();render(auto)}
 }
 function news(t,own){S.news.unshift({d:S.day,t,own});if(S.news.length>60)S.news.pop()}
 
@@ -1617,7 +1617,7 @@ const KEY='mogulStreetSave_v1';
 const LOGK=['d','r','su','st','w','mg','re','m','o','n','s','x'];
 const slim=(k,v)=>{if(k==='log'&&Array.isArray(v)&&v.length&&v[0]&&!Array.isArray(v[0])&&typeof v[0]==='object'&&'r' in v[0])return v.map(e=>LOGK.map(q=>e[q]||0));return typeof v==='number'&&!Number.isInteger(v)?(Math.abs(v)>=1000?Math.round(v):+v.toPrecision(6)):v};
 function packSlots(){for(let i=1;i<=3;i++){try{const t=localStorage.getItem(SLOTK(i));if(t&&t.charCodeAt(0)!==1){const o=JSON.parse(t);localStorage.setItem(SLOTK(i),LZ.pack(t));if(o.meta)localStorage.setItem(SLOTK(i)+'m',JSON.stringify(o.meta))}}catch(e){}}}
-function save(){try{const t=LZ.pack(JSON.stringify(S,slim));ui.saveKB=Math.round(t.length*2/1024);try{localStorage.setItem(KEY,t)}catch(e1){packSlots();localStorage.removeItem(KEY);localStorage.setItem(KEY,t)}ui.saveFail=0}catch(e){if(!ui.saveFail){ui.saveFail=1;setSpeed&&setSpeed(0);modal(`<h3>⚠️ Your game couldn't save</h3><p>This device's storage is full or blocked, so progress since the last save could be lost if you close the game. Copy your save code now and keep it somewhere safe.</p>`,[['Copy save code','pri',()=>{copySave()}],['Close']])}}}
+function save(){ui.lastSave=Date.now();ui.dirty=0;try{const t=LZ.pack(JSON.stringify(S,slim));ui.saveKB=Math.round(t.length*2/1024);try{localStorage.setItem(KEY,t)}catch(e1){packSlots();localStorage.removeItem(KEY);localStorage.setItem(KEY,t)}ui.saveFail=0}catch(e){if(!ui.saveFail){ui.saveFail=1;setSpeed&&setSpeed(0);modal(`<h3>⚠️ Your game couldn't save</h3><p>This device's storage is full or blocked, so progress since the last save could be lost if you close the game. Copy your save code now and keep it somewhere safe.</p>`,[['Copy save code','pri',()=>{copySave()}],['Close']])}}}
 function migrate(){fillRivals();if(S.loan>0)[S.ma,S.bacq,S.reInv].forEach(f=>{if(f&&f.fund>0){const x=Math.min(f.fund,S.loan);f.fund-=x;S.loan-=x}});if(S.life&&S.life.spouse&&S.life.spouse.love==null)S.life.spouse.love=S.day;S.rate=S.rate||.065;S.biz.forEach(b=>{if(b.log&&b.log.length&&Array.isArray(b.log[0]))b.log=b.log.map(a=>Object.fromEntries(LOGK.map((q,i)=>[q,a[i]])))});S.biz.forEach(b=>{if(b.log&&b.log.length>90)b.log=b.log.slice(-90)});S.props.forEach(p=>{if(p.log&&p.log.length>30)p.log=p.log.slice(-30)});ASSETS.forEach(a=>{if(!S.mk[a.s]){let p=a.p;const h=[];for(let i=0;i<45;i++){p*=Math.exp(a.mu+a.vol*gauss());h.push(p)}S.mk[a.s]={p,h,q:0,c:0,ch:0}}});if(S.sloan&&S.edu&&S.edu.cur&&S.edu.cur.full)S.edu.cur.loan=true;if(!S.life){S.life=newLife();S.life.born=1-18*52;}if(!S.started&&S.day>1)S.started='work';if(!S.drep)S.drep=[50,50,50,50,50,50];while(S.drep.length<CITIES.length)S.drep.push(50);if(!S.pol)S.pol={conn:0,office:null,camp:null,served:{},gig:null,net:false};if(S.job.hosp==null)S.job.hosp=S.job.track&&S.job.track!=='hosp'?0:S.job.lvl;if(!S.edu){S.edu={done:{},cur:null};S.biz.forEach(b=>((REQ[b.type]||{}).c||[]).forEach(id=>{S.edu.done[id]=S.day;(CO[id].pre||[]).forEach(p=>S.edu.done[p]=S.day)}))}
   if(S.props.length&&S.props[0].basis!=null)S.props=S.props.map(o=>{const v=o.basis*S.pIdx/o.i0;let t=RE[0];RE.forEach(r=>{if(Math.abs(Math.log(r.p/v))<Math.abs(Math.log(t.p/v)))t=r});
     return{uid:S.uid++,t:t.id,addr:`${10+Math.floor(R()*980)} ${pick(STREETS)}`,city:1,price:v,v,y:t.y,u:t.u,rf:1,occ:t.u,mgr:true,loan:null,day:S.day,log:[],ev:[]}});
@@ -1665,7 +1665,7 @@ function renderTop(){
   {const sh=['Pause','1×','2×','4×','8×','16×'].map((l,i)=>`<button class="${ui.speed===i?'on':''}" data-a="speed" data-x="${i}">${l}</button>`).join('');if(sh!==ui.spH){$('#speed').innerHTML=sh;ui.spH=sh}}
   {const nh=`<select class="navsel" data-a2="tabSel" aria-label="Go to screen">${ui.tab==='bldg'?'<option value="bldg" selected>Business buildings</option>':''}${TABS.map(([k,l])=>`<option value="${k}" ${ui.tab===k?'selected':''}>${l}</option>`).join('')}</select>`+TABS.map(([k,l],i)=>`<button class="${ui.tab===k?'on':''}" data-a="tab" data-x="${k}">${l}<kbd>${i<10?(i+1)%10:''}</kbd></button>`).join('');const nav=$('#nav'),fa=document.activeElement;if(nh!==ui.navH&&!(fa&&fa.classList&&fa.classList.contains('navsel'))){nav.innerHTML=nh;ui.navH=nh}}
 }
-function render(auto){renderTop();try{renderTut()}catch(e){}const a=document.activeElement;if(auto&&a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('#view').contains(a))return;const now=Date.now();if(auto&&now-(ui.scrollT||0)<(ui.touch?5000:1200)){ui.pendR=1;return}if(auto&&now-(ui.lastView||0)<(window.innerWidth<700?1500:ui.speed>=3?700:0))return;ui.lastView=now;ui.pendR=0;
+function render(auto){renderTop();try{renderTut()}catch(e){}const a=document.activeElement;if(auto&&a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&$('#view').contains(a))return;const now=Date.now();if(auto&&now-(ui.scrollT||0)<(ui.touch?5000:1200)){ui.pendR=1;return}if(auto&&now-(ui.lastView||0)<(window.innerWidth<700?(ui.tab==='dash'?1500:3000):ui.speed>=3?700:0))return;ui.lastView=now;ui.pendR=0;
   const y=window.scrollY;$('#view').innerHTML=V[ui.tab]();if(auto)window.scrollTo(0,y)}
 
 const V={};V.auto=viewAuto;V.bldg=viewBldg;V.map=viewMap;V.re=viewRE;V.city=viewCity;V.family=viewFamily;
@@ -2601,7 +2601,7 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');
 
 
 /* save whenever the app is hidden or closed, and every 20 seconds as a safety net */
-(()=>{const sv=()=>{try{if(S&&S.started&&!ui.batch)save()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sv()});addEventListener('pagehide',sv);setInterval(sv,20000)})();
+(()=>{const sv=()=>{try{if(S&&S.started&&!ui.batch)save()}catch(e){}};document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sv()});addEventListener('pagehide',sv);setInterval(()=>{if(ui.dirty&&Date.now()-(ui.lastSave||0)>=(Date.now()-(ui.scrollT||0)>1500?15000:45000))sv()},3000)})();
 /* no zooming on double tap or pinch (iOS ignores user-scalable) */
 (()=>{let last=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<300&&!e.target.closest('input,textarea,select')){e.preventDefault();const b=e.target.closest('button,[data-a],label');if(b&&!b.disabled)b.click()}last=n},{passive:false});['gesturestart','gesturechange'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}))})();
 /* smooth scrolling: hold off automatic redraws while the player is touching or scrolling */
