@@ -433,7 +433,7 @@ function nextDay(auto){
   sepModal();
   if(S.life.moment&&!S.over&&!$('#modal').classList.contains('on'))showMoment();
   eduNag();
-  if(!S.over&&!$('#modal').classList.contains('on')&&S.day-(S.lastBak||0)>=100&&S.day>30)backupModal();
+  if(!S.over&&!$('#modal').classList.contains('on')&&!(S.opt&&S.opt.noBak)&&S.day-(S.lastBak||0)>=365&&S.day>30)backupModal();
   if(!ui.batch){save();render(auto)}
 }
 function news(t,own){S.news.unshift({d:S.day,t,own});if(S.news.length>60)S.news.pop()}
@@ -1190,7 +1190,7 @@ function weekTick(){const w=S.wk||(S.wk={cash:S.cash,nw:netWorth(),props:S.props
   toast(`📊 Week ${Math.round(S.day/7)}: net worth ${ch>=0?'+':''}${(ch*100).toFixed(1)}% (${money(nw)})${db?` · ${db>0?'+':''}${db} business${Math.abs(db)===1?'':'es'}`:''}${dp?` · ${dp>0?'+':''}${dp} propert${Math.abs(dp)===1?'y':'ies'}`:''}`);
   S.wk={cash:S.cash,nw,props:S.props.length,biz:S.biz.length}}
 function skipDays(n){ui.batch=true;let i=0;for(;i<n;i++){if($('#modal').classList.contains('on')||S.over||(S.life.moment&&bigMoment(S.life.moment)))break;nextDay(true)}ui.batch=false;save();render();if(S.life.moment&&!$('#modal').classList.contains('on'))showMoment();if(i<n&&!S.over)toast(`⏸ Paused after ${i} days — something needs your attention`);else toast(`⏩ Skipped ${i} days`)}
-function backupModal(){S.lastBak=S.day;setSpeed(0);modal(`<h3>💾 Back up your save</h3><p>It's been a while. Your game lives only in this app's storage, which your phone can clear. Copy your save code and paste it somewhere safe, like a note or an email to yourself.</p>`,(window.self===window.top?[['Download save file','pri',()=>{A.dlSave()}],['Copy save code','',()=>{copySave()}]]:[['Copy save code','pri',()=>{copySave()}]]).concat([['Remind me later']]))}
+function backupModal(){S.lastBak=S.day;setSpeed(0);modal(`<h3>💾 Back up your save</h3><p>It's been a while. Your game lives only in this app's storage, which your phone can clear. Copy your save code and paste it somewhere safe, like a note or an email to yourself.</p>`,(window.self===window.top?[['Download save file','pri',()=>{A.dlSave()}],['Copy save code','',()=>{copySave()}]]:[['Copy save code','pri',()=>{copySave()}]]).concat([['Remind me later'],["Don't remind me",'',()=>{(S.opt||(S.opt={})).noBak=1;save();toast('Backup reminders off. You can still back up anytime from Menu → Saves.')}]]))}
 function copySave(){const t=JSON.stringify(S,slim);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Save code copied — paste it somewhere safe'),()=>{A.menu();toast('Select the text in the box and copy it')});S.lastBak=S.day}
 function breakdown(){const inv=ASSETS.reduce((a,x)=>a+S.mk[x.s].q*S.mk[x.s].p,0)+(S.sav?S.sav.bal+S.sav.cds.reduce((x,c)=>x+c.v,0):0);
   const parts=[['Cash',Math.max(0,S.cash),'#8d98b8'],['Businesses',S.biz.reduce((a,b)=>a+bizValue(b),0),'#ffc85a'],['Real estate equity',S.props.reduce((a,p)=>a+p.v-loanBal(p),0),'#41d18a'],
