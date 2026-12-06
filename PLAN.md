@@ -29,6 +29,12 @@ Approved by the owner on Dec 5, 2026. Build it in rounds, one round per new chat
 - Pregnancy heads-up and a baby-naming popup (popups queue instead of overwriting each other)
 - Payback time on property listings and down-payment options
 - Real estate agent renamed to Property Portfolio Manager (buy/sell rules still to come in Round 3)
+- Family time reminders (date night every 14 days, each kid every 21 days; the assistant books dates if that duty is on)
+- Stay-at-home spouse: kids happier, less likely to be spoiled, more studious and business-minded
+- "Owned X mo / yrs" on business cards (for businesses opened after Dec 6), ready for the loyalty bonus
+- Pregnancy countdown on the spouse card
+- First-job choice at 16 (bottom of your business / own job / school); jobs can cure a spoiled kid
+- Milestone birthday recap every 10 years with lifetime stats
 
 ---
 
