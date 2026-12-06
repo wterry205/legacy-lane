@@ -1,0 +1,105 @@
+# Legacy Lane: Master Update Plan
+
+Approved by the owner on Dec 5, 2026. Build it in rounds, one round per new chat. **Before changing anything in a round, tell the owner what you plan to do and wait for a yes.**
+
+## How the project works (for a new chat)
+- The whole game is the single file `index.html`. Edit it in place; it's the source of truth.
+- Pushing to `main` deploys to https://wterry205.github.io/legacy-lane/ in about a minute (GitHub Pages).
+- `sw.js`, `manifest.webmanifest` and the icons are the PWA files. Leave them as they are unless needed.
+- Game state is `S`, saved to localStorage key `mogulStreetSave_v1` (LZ-compressed). **Every change must upgrade old saves in `migrate()`.** Never force a restart.
+- Actions are `data-a`, `data-x` and `data-y` attributes, which call `A[action](x, y)`. Views are `V[tab]`. Collapsibles use `sec(key, title, summary, body)`; inline dropdowns use `fold(key, label, body)`.
+- The daily tick is `nextDay()`. Popups use `modal()` and notifications use `toast()`. Choice events go through `MOMENTS`.
+- The test hook `window.mogul` exists only when the file is opened via `file:`. Test with Playwright at a 390px phone width. Check for page errors, NaN or undefined text, and anything off-screen.
+- Standing rules:
+  - Keep the UI clean, with collapsibles on mobile.
+  - Popups must never block "Next day" or the menu.
+  - Christmas is the only holiday.
+  - Love life stays non-explicit.
+  - Marriage is opposite-sex.
+  - Don't touch the owner's other GitHub repos.
+
+---
+
+## Round 1: Career and quick wins
+- ⭐ **Bug:** shifts worked while in college or trade school (work-study and early jobs) don't count as days worked. Fix it.
+- **Career rework**, so the career matters late game:
+  - Each field gives a permanent bonus to related businesses: Culinary → restaurants, Finance → investments, Law → fewer lawsuits, Medicine → lower health costs, and so on. Higher rank means a bigger bonus.
+  - New executive and celebrity careers for rich players:
+    - CEO of a public company
+    - board seats, paid in stock
+    - TV personality: more customers everywhere
+    - professor: better education for the kids
+  - Career builds reputation and connections, which feed Influence.
+  - Retiring is a choice: a one-time payout, or keep working for the bonuses.
+- **401(k):** a set contribution per job level, the same for every career path.
+- **"Do this next" card:** when it suggests a business, allow buying it right there, normal or turnkey.
+- **Influence tab:** add a perks summary at the top.
+  - tax cuts down to 3% as President
+  - +15% customers statewide as Governor, +20% nationwide as President
+  - property taxes halved as Governor
+  - a daily salary for each office
+
+## Round 2: Family
+- **Stay-at-home parent:** a big boost to the kids' success, plus home bonuses.
+- **Grown kids ask to manage one of your businesses:**
+  - That business earns +50% revenue.
+  - The kid keeps 1/3 of its profit.
+  - Saying no hurts the kid's happiness.
+- **Bank accounts for the spouse and each kid:**
+  - Monthly allowance or one-time gifts.
+  - Too much makes them spoiled; too little makes them resentful.
+- **A trust fund for each kid**, paid out at 25.
+- **Reminders** to spend time with the spouse and kids. The personal assistant can handle them.
+- **More depth for the spouse and dating:** their own career or business, hobbies, friends, anniversaries, arguments to resolve, and date ideas that scale with wealth.
+- **Kids cost real money:** daycare, braces, a car at 16, college, weddings.
+- **In-laws:** visits, money requests, wanting jobs.
+- **Friends and partners bring real business decisions:** expand or sell, buyout offers, strategy disagreements, a partner wanting out. Choices affect profits and the friendship.
+
+## Round 3: Businesses, real estate, homes, clubs
+- **Keep all 72 current businesses** (removing any would break saves). **Add 28 new ones, for 100 total:**
+
+  | Size | New businesses |
+  |---|---|
+  | Small | Dog Walking & Pet Sitting, House Cleaning, Mobile Car Detailing, Tutoring Center, Moving Company, Nail Salon, Thrift & Resale Shop, Taco Shop |
+  | Neighborhood | Liquor Store, Gas Station & Convenience Store, Med Spa, Trampoline Park, Urgent Care Clinic |
+  | Regional | Steakhouse, Furniture Store, Recording Studio & Label, Concert & Event Promoter, Senior Living Community, Marina |
+  | Big | Home Builder, Fast Food Franchise Chain, Department Store Chain, Esports Organization, Theme Park, TV & Streaming Network |
+  | Massive | Social Media Platform, AI Lab, Global Oil & Gas |
+
+- **Special twists** for some of the bigger businesses:
+  - Regional Airline boosts the international cities.
+  - Construction Company cuts real estate and megaproject costs.
+  - Trucking & Logistics lowers supply costs for all stores.
+  - Movie Studio and TV & Streaming Network raise fame.
+- **The acquisitions team buys in bulk:** dozens at a time, with a player-set spending cap.
+- **Franchising:** royalties from others opening your brand.
+- **The player can name their own brand.**
+- **Sell a business** for about 3–5× its yearly profit.
+- **Real estate portfolio deals:** 10–15 homes in one purchase, at a bulk discount.
+- **The real estate agent buys 10+ homes at a time** when there's money.
+- **Homes by city:** cheap Birmingham, mid-priced Austin, expensive New York and LA. Prices and rents differ.
+- **Monthly bills:** rent (low at first), home insurance, property tax.
+- **Home requirements** for some jobs and luxury businesses.
+- **Country clubs, 4 levels.** Each pays off through deal flow, faster partnerships, connections, a happier spouse and the kids' networking.
+
+## Round 4: Realism systems and balance
+- **Inflation** of about 2–4% a year: prices, wages and rent rise, so idle cash loses value.
+- **Interest rates move** with the economy, affecting loans, mortgages and savings.
+- **Real income tax brackets:** investments taxed differently from salary, charity deductions, and audit risk from offshore tricks.
+- **Industries react differently to recessions.**
+- **Seasons by business type:** ice cream in summer, retail at Christmas, tax prep in spring.
+- **Wear and tear:** equipment breaks and businesses need renovating every few years. **Managers and the acquisitions team handle repairs automatically**, paid from that business's profits.
+- **Staff problems:** quitting, raises, strikes, and minimum wage by city.
+- **Competitors open nearby;** respond with prices, ads or upgrades.
+- **Star ratings and reviews** that drive customers.
+- **Tenant drama:** vacancies, late rent, evictions, damage. A property manager handles it.
+- **Disasters by city:** Florida hurricanes, LA earthquakes, with insurance costs to match.
+- **Housing booms and crashes.**
+- **Home repairs:** roof, AC, plumbing.
+- **Upkeep on luxury:** yachts cost about 10% of their price a year, jets need crews, mansions need staff.
+- **Security once rich:** bodyguards, or risk break-ins.
+- **Public image:** scandals and social media blowups, with PR to fix them.
+- **Time as a resource:** limited hours each week for work, businesses, family and fun.
+- **Stress and burnout:** linked to health and marriage; vacations and hobbies recover it.
+- **More realistic business earnings:** small shops make realistic small profits, and big money comes from scale. Adjust existing saves gently in `migrate()`.
+- **Finish with a full bug and visual sweep.**
