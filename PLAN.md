@@ -209,3 +209,36 @@ The owner checks off what to add before any of these are built. ✅ means the ow
 - [ ] Manager buying rules: minimum ROI or maximum payback years, and a must-have-positive-cash-flow toggle
 - [ ] Manager selling rules: auto-sell below a minimum ROI after a grace period (e.g. 90 days), an only-sell-at-a-profit option, and "Never sell" protected properties
 - [ ] Short notes or a weekly summary of what the manager did, plus an optional "Ask me first" mode
+
+## Pacing: the game goes too fast (move to Round 1)
+A friend reached foreman at 21 with a $400M net worth. Slow progression without losing day-one profit.
+- ✅ [ ] Businesses still earn normal profit from day one. That's the point of the game, so no slow start.
+- ✅ [ ] Loyalty bonus: profit grows the longer you own a business: +5% at 6 months, +10% at 1 year, +20% at 5 years. Selling resets it.
+- ✅ [ ] **Entrepreneur career path.** Switch to it once you own a business. No shifts.
+  - Ranks come from milestones:
+    | Rank | How you reach it |
+    |---|---|
+    | Side Hustler | 1 business |
+    | Small Business Owner | 3 businesses |
+    | Serial Entrepreneur | 10 businesses + $1M |
+    | CEO | executives hired + $10M |
+    | Mogul | $100M + 3 industries |
+    | Tycoon | $1B |
+    | Titan | $100B + international |
+  - Daily actions replace shifts: run a business personally (profit boost), network, close a deal, train the team, rest.
+  - Each rank gives empire-wide perks.
+- ✅ [ ] Buy your way past licenses: rich players hire a licensed professional (a doctor for the clinic, a lawyer for the law firm) for a salary instead of getting the education themselves.
+- ✅ [ ] Traditional careers stay for early game, with field bonuses. Promotions need time and age, not just shifts (e.g. foreman needs about 5 years of experience and age 25+), plus skills from the Character card.
+- [ ] Expansion limit: only so many new businesses per month, based on Leadership and executives (1–2 early, many later)
+- [ ] "Buy all affordable turnkey" unlocks later (e.g. needs a COO, or $10M net worth)
+- [ ] Loans need credit history; young players can't borrow big right away
+- [ ] More realistic earnings: a small shop pays back in 2–4 years, not weeks
+- [ ] Target pace on Normal (owner to confirm):
+  | Age | Typical net worth |
+  |---|---|
+  | 25 | $50K – $500K |
+  | 35 | $1M – $20M |
+  | 45 | $20M – $300M |
+  | 60 | $100M – a few billion |
+
+  Billions to trillions come over generations. Easy is faster; Hard and Brutal are slower.
