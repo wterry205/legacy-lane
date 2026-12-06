@@ -103,3 +103,56 @@ Approved by the owner on Dec 5, 2026. Build it in rounds, one round per new chat
 - **Stress and burnout:** linked to health and marriage; vacations and hobbies recover it.
 - **More realistic business earnings:** small shops make realistic small profits, and big money comes from scale. Adjust existing saves gently in `migrate()`.
 - **Finish with a full bug and visual sweep.**
+
+---
+
+# 💡 Ideas to review (checklist)
+The owner checks off what to add before any of these are built. ✅ means the owner already said they like it.
+
+## Make mid and late game harder
+- [ ] Market saturation: too many businesses in one district or of one type shrinks customers
+- [ ] Management overhead: past a certain size you need enough executives, or efficiency drops
+- [ ] Trends change: business types go hot and cold over the years
+- [ ] Rivals scale with you: price wars, poaching managers, hostile bids
+- [ ] Antitrust: fines or forced sales if you own too much of one industry
+- [ ] Bad events scale with wealth (a % of net worth, not flat)
+- [ ] Wealth tax and higher top tax rates for billionaires (fight back with Influence and lawyers)
+- [ ] Managers can steal or slack unless you have audits, a CFO or high pay
+- [ ] Activist investors after your IPO
+- [ ] A spoiled or untrained heir can lose part of the empire
+- [ ] Bigger, rarer crashes every 10–20 game years (debt is risky)
+- [ ] Difficulty setting: Easy, Normal, Hard, Brutal (choice at start, or harder for everyone? Ask the owner)
+
+## Purpose and endgame
+- [ ] Dynasty goals: generation milestones with rewards, some with deadlines
+- [ ] Hall of Fame for every family member, plus an ending screen when the dynasty reaches legend status
+
+## Feel and fun
+- [ ] Offline earnings, with a "While you were away" summary (capped)
+- [ ] A newspaper that reacts to your moves, family and rivals
+- [ ] Sound effects and vibration, with toggles
+- [ ] Family tree screen
+- [ ] Lifetime stats page with charts
+
+## Story
+- [ ] A nemesis rival who starts when you do and competes across your life
+- [ ] A mentor with early tips and quests, who asks a favor later
+- [ ] Story chapters at milestones, each with a scene and a big choice
+
+## Gameplay depth
+- [ ] Negotiation mini-game for big deals (offers and counteroffers)
+- [ ] Pitch meetings (pitch investors or hear pitches, like Shark Tank)
+- [ ] Own-company stock after IPO, buybacks, crypto bubbles
+- [ ] Optional shady side: bribes, tax evasion, insider tips, with risk of investigation, trial and prison
+- ✅ [ ] Character traits and skills (charisma, negotiation, business sense, etc.) that grow with what you do
+
+## World and life
+- [ ] Weather, local festivals and sports seasons affecting business
+- [ ] Hobbies for you: racing, art collecting, sports, music, each with perks and rivals
+- [ ] Owning media: newspapers and TV stations that shape your image and elections
+- [ ] Random life events: car crash, lottery, long-lost relative, jury duty
+- [ ] Rare collectibles and auctions, with bidding wars against rivals
+
+## Social
+- [ ] Shareable brag card of your empire stats
+- [ ] Challenge seeds: same starting world as a friend, then compare
