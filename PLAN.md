@@ -199,3 +199,13 @@ The owner checks off what to add before any of these are built. ✅ means the ow
 - ✅ [ ] Tough love choice popups
 - ✅ [ ] Time together lowers spoiling; absent rich parents spoil kids faster
 - ✅ [ ] Spoiled heirs bring laziness, scandals, money requests and a wasted trust. Well-raised heirs grow the empire.
+
+## Real estate: payback ETA and Property Portfolio Manager (proposed for Round 3)
+- [ ] Rename the real estate agent to **Property Portfolio Manager** (owner suggested "Portfolio Manager"; "Property" keeps it apart from the stock broker)
+- [ ] Payback ETA on every listing: years to earn back your cash, break-even day and age, and projected total return at 1, 5 and 10 years (cash flow + loan paydown + value growth). Sort by fastest payback.
+- [ ] On owned properties: a "% paid back · X years left" bar, a "Paid off ✓" badge, and a portfolio summary (invested, earned back, average payback)
+- [ ] ETAs update with the market and interest rates; negative cash flow shows "Never pays back at current rent" in red
+- [ ] Combined payback for portfolio bundles
+- [ ] Manager buying rules: minimum ROI or maximum payback years, and a must-have-positive-cash-flow toggle
+- [ ] Manager selling rules: auto-sell below a minimum ROI after a grace period (e.g. 90 days), an only-sell-at-a-profit option, and "Never sell" protected properties
+- [ ] Short notes or a weekly summary of what the manager did, plus an optional "Ask me first" mode
