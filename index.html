@@ -1641,7 +1641,7 @@ function modal(html,btns){mBtns=btns;$('#modalBox').innerHTML=html+`<div class="
 function qModal(f){if($('#modal').classList.contains('on'))(ui.mq=ui.mq||[]).push(f);else f()}
 function closeModal(){$('#modal').classList.remove('on');if(ui.mq&&ui.mq.length)setTimeout(()=>{if(!$('#modal').classList.contains('on')&&ui.mq.length)ui.mq.shift()()},80);if(ui.resume&&S&&!S.over){const r=ui.resume;setTimeout(()=>{if(!$('#modal').classList.contains('on')&&!ui.speed&&ui.resume===r){ui.resume=0;setSpeed(r);render()}},60)}}
 function gameOver(){modal(`<h2>Bankrupt</h2><p>You stayed overdrawn for 21 days and the bank seized your empire on day ${S.day}. Peak net worth: <b class="num">${money(Math.max(...S.hist))}</b>.</p>`,[['Start again','pri',()=>{newGame();ui.tab='dash';save();render();setTimeout(startModal,0)}]])}
-const SPEEDS=[0,2600,1200,450,200,100],DPT=[0,1,1,1,1,1];let timer=null;
+const SPEEDS=[0,5000,2800,1200,450,150],DPT=[0,1,1,1,1,1];let timer=null;
 function setSpeed(s){if(!s&&ui.speed&&!ui.userAct)ui.resume=ui.speed;ui.speed=s;clearInterval(timer);if(s)timer=setInterval(()=>{for(let k=0;k<DPT[s];k++){if($('#modal').classList.contains('on')||S.over)break;if(k<DPT[s]-1){ui.batch=true;try{nextDay(true)}finally{ui.batch=false}}else nextDay(true)}},SPEEDS[s]);renderTop()}
 const meter=(v,col)=>`<div class="meter"><i style="width:${clamp(v,0,100)}%;background:${col||(v>66?'var(--grn)':v>33?'var(--gold)':'var(--red)')}"></i></div>`;
 const badge=(t,size=38)=>`<span style="flex:none;display:inline-grid;place-items:center;width:${size}px;height:${size}px;border-radius:10px;background:${t.col};color:#10131c;font-weight:800;font-size:${size*.36}px">${t.ab}</span>`;

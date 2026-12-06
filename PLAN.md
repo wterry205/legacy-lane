@@ -35,6 +35,10 @@ Approved by the owner on Dec 5, 2026. Build it in rounds, one round per new chat
 - Pregnancy countdown on the spouse card
 - First-job choice at 16 (bottom of your business / own job / school); jobs can cure a spoiled kid
 - Milestone birthday recap every 10 years with lifetime stats
+- Slower speeds: 1× = 5s/day (about 4.3 min per year), 2× = 2.8s (about 2.4 min), 4× = 1.2s, 8× = 0.45s, 16× = 0.15s
+
+## Proposed: shorter game days (decide later)
+- [ ] Each game day = 2–3 real days instead of a week (year = 120–180 days). Needs a rebalance of profits, wages, rent, ages, course lengths, pregnancy, loans and office terms.
 
 ---
 
