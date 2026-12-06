@@ -156,3 +156,46 @@ The owner checks off what to add before any of these are built. ✅ means the ow
 ## Social
 - [ ] Shareable brag card of your empire stats
 - [ ] Challenge seeds: same starting world as a friend, then compare
+
+## Character card (owner likes all of this ✅)
+- ✅ [ ] One Character card with 8 stats: ❤️ Health and 😊 Happiness (existing), plus 6 skills (0–100):
+  | Skill | Grows from | Pays off with |
+  |---|---|---|
+  | 💼 Business sense | running businesses, courses | profits, acquisition deals |
+  | 🤝 Charisma | dates, events, town halls, clubs | elections, spouse happiness, hiring |
+  | 💬 Negotiation | making deals | lower prices, better partner terms |
+  | 📈 Financial IQ | investing, finance courses, CFO meetings | better returns |
+  | 👔 Leadership | managing staff and executives, training | better managers, less overhead |
+  | 🧠 Discipline | gym, healthy habits | slower stress, protects health and happiness |
+- ✅ [ ] Skills fade slowly if unused. Careers grow specific skills. Skills unlock things (e.g. Negotiation 70+ for the negotiation mini-game, Charisma 80+ to run for President).
+- ✅ [ ] Personality traits: pick 2 at the start (Workaholic, Family-first, Risk-taker, Frugal, Charming, etc.), each with a perk and a drawback. Kids can inherit traits.
+
+## New game setup (owner likes all of this ✅)
+- ✅ [ ] Background:
+  - Poor neighborhood: $10, +Discipline
+  - Middle class: $2,000 and a used car
+  - Rich kid: $50K, low Discipline, spoiled drama
+  - Immigrant family: +Business sense, family network
+  - Farm kid: cheap land, +Health
+- ✅ [ ] Hometown city (Birmingham, Austin, New York, LA…): sets cost of living, job options and cheap businesses
+- ✅ [ ] Simple avatar that ages and passes looks to the kids
+- ✅ [ ] Family situation: parents, siblings (helpers, needy or rivals), inheritance chance
+- ✅ [ ] School years recap: 3 teen choices that set starting skills
+- ✅ [ ] A life-goal dream picked at 18 (billion-dollar empire, big family, President, retire by 40), with a bonus and its own ending
+- ✅ [ ] Difficulty setting and a random start option
+
+## Kids (owner likes all of this ✅)
+- ✅ [ ] Pregnancy heads-up ("expecting, due in about 40 days")
+- ✅ [ ] A big baby-naming popup at birth that can't get lost in notifications: type a name or tap Suggest names, with an optional middle name
+- ✅ [ ] Activity offers as kids grow (business camp, sports, music, coding camp, debate, internship, study abroad), each showing cost, skill gained and effect on spoiling; Yes or No
+- ✅ [ ] A stay-at-home spouse or the personal assistant (with "Kids' activities" on) auto-decides using a style the player sets (builds character / balanced / yes to everything) and posts a short note
+- ✅ [ ] A Spoiled meter for each kid
+- ✅ [ ] Parenting style setting: Strict, Balanced, Lenient
+- ✅ [ ] Chores and an earned allowance
+- ✅ [ ] First job at the bottom of one of your businesses at 16
+- ✅ [ ] Matched savings
+- ✅ [ ] Volunteering and charity work
+- ✅ [ ] Trusts with conditions (finish college, hold a job, stay out of trouble)
+- ✅ [ ] Tough love choice popups
+- ✅ [ ] Time together lowers spoiling; absent rich parents spoil kids faster
+- ✅ [ ] Spoiled heirs bring laziness, scandals, money requests and a wasted trust. Well-raised heirs grow the empire.
