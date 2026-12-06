@@ -18,6 +18,18 @@ Approved by the owner on Dec 5, 2026. Build it in rounds, one round per new chat
   - Marriage is opposite-sex.
   - Don't touch the owner's other GitHub repos.
 
+## ✅ Already done (Dec 6, before Round 1)
+- Slower promotions: minimum age (18, 18, 19, 22, 25, 29, 33 by promotion) plus time in role (about 6 months to 3 years). Existing saves keep their job.
+- School and trade-school shifts count toward the career
+- Buy and Turnkey buttons on the "Do this next" card; it suggests the cheapest business you can still open, lowest district first
+- "Buy all affordable turnkey" buys cheapest first, lowest district first
+- Influence perks summary at the top of the Influence tab
+- Fast-track for short courses (3× price, minimum $5K); degrees still take time
+- Christmas popup removed; birthday "year in review" recap (net worth, growth, money earned, businesses, properties, kids, best new business)
+- Pregnancy heads-up and a baby-naming popup (popups queue instead of overwriting each other)
+- Payback time on property listings and down-payment options
+- Real estate agent renamed to Property Portfolio Manager (buy/sell rules still to come in Round 3)
+
 ---
 
 ## Round 1: Career and quick wins
